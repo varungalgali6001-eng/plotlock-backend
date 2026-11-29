@@ -12,8 +12,12 @@ from pydantic import BaseModel, Field
 DB_PATH = os.getenv('DATABASE_PATH', str(Path(__file__).with_name('plotlock.db')))
 app = FastAPI(title='PlotLock API', version='1.0.0')
 origins = [x.strip() for x in os.getenv('ALLOWED_ORIGINS','http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000').split(',') if x.strip()]
-app.add_middleware(CORSMiddleware,allow_origins=origins,allow_methods=['GET','POST','PATCH','DELETE'],allow_headers=['Authorization','Content-Type'])
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"]
+)
 def now(): return datetime.now(timezone.utc).isoformat()
 @contextmanager
 def db():
